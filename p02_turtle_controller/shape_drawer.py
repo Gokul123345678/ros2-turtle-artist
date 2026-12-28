@@ -57,6 +57,8 @@ class ShapeDrawer(Node):
     def control(self):
         if self.pose is None or not self.pen.service_is_ready():
             return
+        if self.index >= len(self.points):
+            return
         if self.index == 0 and not self.pen_is_up:
             self.set_pen(up=True)
             self.pen_is_up = True

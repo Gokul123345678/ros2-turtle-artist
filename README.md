@@ -1,8 +1,8 @@
 # ROS 2 Turtle Artist
 
-I made this project to learn how a robot moves to a point on its own. The turtle in turtlesim draws a star, a square or the letter G. I only give it the corner points, and it works out how to turn and drive to each one.
+My name is Gokul Parthasarathy. I am an MSc Artificial Intelligence and Robotics student at the University of Hertfordshire, and this is one of my first ROS 2 projects.
 
-I am an MSc Artificial Intelligence and Robotics student, and this is one of my first ROS 2 projects.
+I made it to learn how a robot moves to a point on its own. The turtle in turtlesim draws a star, a square or the letter G. I only give it the corner points, and it works out how to turn and drive to each one.
 
 ## What you need
 
@@ -53,7 +53,7 @@ ros2 launch p02_turtle_controller demo.launch.py shape:=square
 ros2 launch p02_turtle_controller demo.launch.py shape:=letter_g
 ```
 
-Stop the first one with `Ctrl+C` before you start another.
+Run only one at a time. Stop the first one with `Ctrl+C`, or close the turtle window, before you start another.
 
 ## Change how it turns
 
@@ -83,15 +83,17 @@ This is called proportional control, the P in PID. The code is in `p02_turtle_co
 | `/turtle1/cmd_vel` | Topic | Sends the speed to the turtle |
 | `/turtle1/set_pen` | Service | Lifts the pen or puts it down |
 
-## A mistake I made
+## Two mistakes I made
 
-I got this error at first:
+**1. I didn't build the project first.** I got this error:
 
 ```text
 bash: install/setup.bash: No such file or directory
 ```
 
 I was inside the project folder and I had not built anything yet. If you see it, go to the workspace folder, run `colcon build`, and then source again.
+
+**2. I ran three shapes at the same time.** The turtle did not draw anything. It only shook in one place. All three programs were sending speeds to the same topic, `/turtle1/cmd_vel`, so they were pulling the turtle in different directions. Now the drawing program stops when the shape is finished or when the window is closed.
 
 ## What I want to add next
 
@@ -101,7 +103,9 @@ I was inside the project folder and I had not built anything yet. If you see it,
 
 ## Contact
 
-Gokul Parthasarathy, [GitHub](https://github.com/Gokul123345678)
+**Gokul Parthasarathy**  
+MSc Artificial Intelligence and Robotics, University of Hertfordshire  
+[GitHub](https://github.com/Gokul123345678)
 
 If something doesn't work for you, please open an issue.
 
